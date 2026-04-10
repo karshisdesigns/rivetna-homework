@@ -585,36 +585,26 @@ body {
   background: var(--surface);
   border: 2.5px solid var(--ink);
   border-radius: 10px;
-  padding: 1.1rem 1.25rem;
-  margin-bottom: 0.75rem;
-  cursor: pointer;
-  transition: all 0.2s;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
   position: relative;
-}
-
-.error-item:hover {
-  transform: translateX(4px);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.error-item.expanded {
-  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .error-header {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  margin-bottom: 0.6rem;
 }
 
 .error-num {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   flex-shrink: 0;
   border: 2px solid var(--ink);
@@ -623,7 +613,7 @@ body {
 
 .error-title {
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
 }
 
 .error-severity {
@@ -643,28 +633,80 @@ body {
 .severity-minor { background: var(--blue); color: white; }
 
 .error-details {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s ease, padding 0.3s;
   color: var(--text-dim);
   font-size: 0.85rem;
   line-height: 1.8;
+  margin-left: 2.8rem;
 }
 
-.error-item.expanded .error-details {
-  max-height: 500px;
-  padding-top: 0.75rem;
-  margin-left: 2.5rem;
+.fundamentals-callout {
+  background: var(--surface);
+  border: 2.5px solid var(--pink);
+  border-radius: 12px;
+  padding: 1.5rem 1.75rem;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
 }
+.fundamentals-callout h4 {
+  color: var(--pink);
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.fundamentals-callout p {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+.fundamentals-callout p:last-child { margin-bottom: 0; }
 
-.expand-icon {
-  transition: transform 0.3s;
-  color: var(--text-dim);
+.resources-box {
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 1.5rem 1.75rem;
+  margin-top: 1.5rem;
+}
+.resources-box h4 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+.resource-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.6rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+.resource-item:last-child { margin-bottom: 0; }
+.resource-type {
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 0.15rem 0.5rem;
+  border-radius: 100px;
+  font-weight: 700;
   flex-shrink: 0;
-  font-size: 0.7rem;
+  border: 2px solid var(--ink);
+  color: white;
+  margin-top: 2px;
 }
-
-.error-item.expanded .expand-icon { transform: rotate(180deg); }
+.resource-type.rt-book { background: var(--violet); }
+.resource-type.rt-video { background: var(--red); }
+.resource-type.rt-ref { background: var(--blue); }
+.resource-info { flex: 1; }
+.resource-info strong { font-size: 0.88rem; color: var(--ink); }
+.resource-info p { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.2rem; line-height: 1.5; }
+.resource-info a { color: var(--blue); text-decoration: none; border-bottom: 1px solid transparent; }
+.resource-info a:hover { border-bottom-color: var(--blue); }
 
 
 /* ==============================
@@ -1020,6 +1062,154 @@ footer {
   transform: translateY(0);
 }
 
+/* Staggered children animation */
+.fade-in.visible .error-item,
+.fade-in.visible .approach-item,
+.fade-in.visible .resource-item,
+.fade-in.visible .watch-for li,
+.fade-in.visible .sources li {
+  opacity: 0;
+  animation: slideUp 0.5s ease forwards;
+}
+.fade-in.visible .error-item:nth-child(1),
+.fade-in.visible .approach-item:nth-child(1),
+.fade-in.visible .resource-item:nth-child(1),
+.fade-in.visible .watch-for li:nth-child(1),
+.fade-in.visible .sources li:nth-child(1) { animation-delay: 0.05s; }
+.fade-in.visible .error-item:nth-child(2),
+.fade-in.visible .approach-item:nth-child(2),
+.fade-in.visible .resource-item:nth-child(2),
+.fade-in.visible .watch-for li:nth-child(2),
+.fade-in.visible .sources li:nth-child(2) { animation-delay: 0.12s; }
+.fade-in.visible .error-item:nth-child(3),
+.fade-in.visible .approach-item:nth-child(3),
+.fade-in.visible .resource-item:nth-child(3),
+.fade-in.visible .watch-for li:nth-child(3),
+.fade-in.visible .sources li:nth-child(3) { animation-delay: 0.19s; }
+.fade-in.visible .error-item:nth-child(4),
+.fade-in.visible .approach-item:nth-child(4),
+.fade-in.visible .resource-item:nth-child(4),
+.fade-in.visible .watch-for li:nth-child(4),
+.fade-in.visible .sources li:nth-child(4) { animation-delay: 0.26s; }
+.fade-in.visible .error-item:nth-child(5),
+.fade-in.visible .approach-item:nth-child(5),
+.fade-in.visible .resource-item:nth-child(5) { animation-delay: 0.33s; }
+.fade-in.visible .error-item:nth-child(6),
+.fade-in.visible .approach-item:nth-child(6) { animation-delay: 0.4s; }
+.fade-in.visible .error-item:nth-child(7) { animation-delay: 0.47s; }
+.fade-in.visible .error-item:nth-child(8) { animation-delay: 0.54s; }
+.fade-in.visible .error-item:nth-child(9) { animation-delay: 0.61s; }
+.fade-in.visible .error-item:nth-child(10) { animation-delay: 0.68s; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Pill counter pop-in */
+.fade-in.visible .pill {
+  opacity: 0;
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.fade-in.visible .pill:nth-child(1) { animation-delay: 0.2s; }
+.fade-in.visible .pill:nth-child(2) { animation-delay: 0.35s; }
+.fade-in.visible .pill:nth-child(3) { animation-delay: 0.5s; }
+.fade-in.visible .pill:nth-child(4) { animation-delay: 0.65s; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.6) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Section number slide-in */
+.fade-in.visible .section-num {
+  opacity: 0;
+  animation: slideRight 0.5s ease forwards;
+  animation-delay: 0.1s;
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Table row stagger */
+.fade-in.visible tbody tr {
+  opacity: 0;
+  animation: slideUp 0.4s ease forwards;
+}
+.fade-in.visible tbody tr:nth-child(1) { animation-delay: 0.1s; }
+.fade-in.visible tbody tr:nth-child(2) { animation-delay: 0.17s; }
+.fade-in.visible tbody tr:nth-child(3) { animation-delay: 0.24s; }
+.fade-in.visible tbody tr:nth-child(4) { animation-delay: 0.31s; }
+.fade-in.visible tbody tr:nth-child(5) { animation-delay: 0.38s; }
+.fade-in.visible tbody tr:nth-child(6) { animation-delay: 0.45s; }
+.fade-in.visible tbody tr:nth-child(7) { animation-delay: 0.52s; }
+.fade-in.visible tbody tr:nth-child(8) { animation-delay: 0.59s; }
+
+/* Note cards slide */
+.fade-in.visible .note {
+  opacity: 0;
+  animation: slideUp 0.5s ease forwards;
+  animation-delay: 0.3s;
+}
+
+/* Color bar shimmer */
+.color-bar {
+  position: relative;
+  overflow: hidden;
+}
+.color-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 4s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { left: -100%; }
+  50% { left: 200%; }
+  100% { left: 200%; }
+}
+
+/* Error item hover lift */
+.error-item {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.error-item:hover {
+  transform: translateX(4px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* Fundamentals callout pulse border */
+.fundamentals-callout {
+  animation: pulseBorder 3s ease-in-out infinite;
+}
+@keyframes pulseBorder {
+  0%, 100% { border-color: var(--pink); }
+  50% { border-color: var(--orange); }
+}
+
+/* Smooth number counting for hero pills */
+.pill .count { display: inline-block; }
+
+/* Nav tab underline animation */
+.nav-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+.nav-tab.active::after {
+  width: 100%;
+}
+
 /* ==============================
    HARING DECORATIVE BORDER
    ============================== */
@@ -1137,16 +1327,16 @@ footer {
 <body>
 
 <!-- ======== HERO ======== -->
-<section class="hero">
+<section class="hero fade-in visible">
   <div class="hero-content">
     <div class="hero-label">Rivetna Architecture + Design / Code Homework</div>
     <h1>Chicago Building<br>Code <span class="color-cycle">Analysis</span></h1>
     <p class="hero-sub">A comprehensive review of zoning requirements, egress standards, occupant loads, and construction detailing for the City of Chicago.</p>
     <div class="hero-pills">
-      <span class="pill pill-pink">5 Questions</span>
-      <span class="pill pill-blue">12+ Code Sections</span>
-      <span class="pill pill-green">10 Errors Found</span>
-      <span class="pill pill-yellow">1 Bonus Demo</span>
+      <span class="pill pill-pink"><span data-count="5">0</span> Questions</span>
+      <span class="pill pill-blue"><span data-count="12" data-suffix="+">0</span> Code Sections</span>
+      <span class="pill pill-green"><span data-count="10">0</span> Errors Found</span>
+      <span class="pill pill-yellow"><span data-count="1">0</span> Bonus Demo</span>
     </div>
 
     <!-- Haring-style dancing figures -->
@@ -1492,7 +1682,7 @@ footer {
 <section class="section fade-in" id="q5">
   <span class="section-num num-orange">QUESTION 05</span>
   <h2>Wall Section: <span class="serif-accent">Identify the Errors</span></h2>
-  <p class="section-desc">Wall section for a 1-story single family home in Chicago. Click each error for a detailed explanation.</p>
+  <p class="section-desc">Wall section for a 1-story single family home in Chicago. 10 errors identified, color-coded by severity.</p>
 
   <div class="wall-section-container">
     <div class="wall-diagram">
@@ -1527,93 +1717,83 @@ footer {
         </div>
       </div>
       <ul class="error-list">
-        <li class="error-item" onclick="toggleError(this)">
+        <li class="error-item">
           <div class="error-header">
             <span class="error-num" style="background: var(--pink);">1</span>
             <span class="error-title">Foundation depth far too shallow</span>
             <span class="error-severity severity-critical">Critical</span>
-            <span class="expand-icon">&#9660;</span>
           </div>
           <div class="error-details">The section shows the footing at roughly 1'-4" below grade. Chicago requires a minimum frost depth of <strong>42" (3'-6")</strong> below grade. The footing must extend well below the frost line to prevent heaving.</div>
         </li>
-        <li class="error-item" onclick="toggleError(this)">
+        <li class="error-item">
           <div class="error-header">
             <span class="error-num" style="background: var(--pink);">2</span>
             <span class="error-title">Footing width too narrow (6")</span>
             <span class="error-severity severity-critical">Critical</span>
-            <span class="expand-icon">&#9660;</span>
           </div>
           <div class="error-details">The footing is shown at 6" wide. Minimum for a residential bearing wall should be <strong>12"</strong> (typically 2x the foundation wall width). A 6" footing cannot adequately distribute loads to the soil.</div>
         </li>
-        <li class="error-item" onclick="toggleError(this)">
+        <li class="error-item">
           <div class="error-header">
             <span class="error-num" style="background: var(--pink);">3</span>
             <span class="error-title">3/4" GWB is not a standard product</span>
             <span class="error-severity severity-critical">Critical</span>
-            <span class="expand-icon">&#9660;</span>
           </div>
           <div class="error-details">Standard gypsum wallboard comes in 1/4", 3/8", 1/2", and 5/8" thicknesses. 3/4" does not exist. Should be <strong>1/2" or 5/8" GWB</strong> (5/8" Type X if a fire rating is needed).</div>
         </li>
-        <li class="error-item" onclick="toggleError(this)">
+        <li class="error-item">
           <div class="error-header">
             <span class="error-num" style="background: var(--orange);">4</span>
             <span class="error-title">1/4" roof sheathing too thin</span>
             <span class="error-severity severity-major">Major</span>
-            <span class="expand-icon">&#9660;</span>
           </div>
           <div class="error-details">For 2x10 rafters at 24" o.c., minimum roof sheathing should be <strong>1/2" plywood or 7/16" OSB</strong>. 1/4" plywood cannot span 24" and will deflect under load.</div>
         </li>
-        <li class="error-item" onclick="toggleError(this)">
+        <li class="error-item">
           <div class="error-header">
             <span class="error-num" style="background: var(--orange);">5</span>
             <span class="error-title">1/4" ceiling GWB too thin</span>
             <span class="error-severity severity-major">Major</span>
-            <span class="expand-icon">&#9660;</span>
           </div>
           <div class="error-details">Minimum ceiling GWB is <strong>1/2"</strong> (or 5/8" Type X for fire-rated assemblies). 1/4" GWB will sag between 24" framing members.</div>
         </li>
-        <li class="error-item" onclick="toggleError(this)">
+        <li class="error-item">
           <div class="error-header">
             <span class="error-num" style="background: var(--orange);">6</span>
             <span class="error-title">1/4" wall sheathing too thin</span>
             <span class="error-severity severity-major">Major</span>
-            <span class="expand-icon">&#9660;</span>
           </div>
           <div class="error-details">Structural wall sheathing minimum is typically <strong>7/16" OSB or 1/2" plywood</strong>, especially at 24" stud spacing. 1/4" provides inadequate lateral bracing and racking resistance.</div>
         </li>
-        <li class="error-item" onclick="toggleError(this)">
+        <li class="error-item">
           <div class="error-header">
             <span class="error-num" style="background: var(--orange);">7</span>
             <span class="error-title">No insulation shown</span>
             <span class="error-severity severity-major">Major</span>
-            <span class="expand-icon">&#9660;</span>
           </div>
           <div class="error-details">Chicago's energy code requires insulation in both the wall cavity and roof assembly. The 2x6 wall cavity should show batt or blown-in insulation, and the roof should include insulation as well.</div>
         </li>
-        <li class="error-item" onclick="toggleError(this)">
+        <li class="error-item">
           <div class="error-header">
             <span class="error-num" style="background: var(--orange);">8</span>
             <span class="error-title">No weather-resistant barrier (WRB)</span>
             <span class="error-severity severity-major">Major</span>
-            <span class="expand-icon">&#9660;</span>
           </div>
           <div class="error-details">A WRB (house wrap) is required between sheathing and cementitious siding. Without it, moisture intrusion will compromise the wall assembly.</div>
         </li>
-        <li class="error-item" onclick="toggleError(this)">
+        <li class="error-item">
           <div class="error-header">
             <span class="error-num" style="background: var(--orange);">9</span>
             <span class="error-title">No sill plate or anchor bolt connection</span>
             <span class="error-severity severity-major">Major</span>
-            <span class="expand-icon">&#9660;</span>
           </div>
           <div class="error-details">The junction between foundation wall and wood framing should show a pressure-treated sill plate with anchor bolts. Required to transfer lateral loads and prevent sliding.</div>
         </li>
-        <li class="error-item" onclick="toggleError(this)">
+        <li class="error-item">
           <div class="error-header">
             <span class="error-num" style="background: var(--blue);">10</span>
             <span class="error-title">Label says "joists" (should be "rafters")</span>
             <span class="error-severity severity-minor">Minor</span>
-            <span class="expand-icon">&#9660;</span>
           </div>
           <div class="error-details">In a sloped roof, these are rafters, not joists. Joists are horizontal; rafters follow the roof slope. Precision matters in construction documents.</div>
         </li>
@@ -1621,6 +1801,12 @@ footer {
     </div>
   </div>
 
+  <div class="fundamentals-callout">
+    <h4>The Bigger Picture: Construction Fundamentals</h4>
+    <p>What stands out about this wall section is not just the individual errors, but the pattern they reveal. The undersized materials (1/4" sheathing, 3/4" GWB that does not exist), the shallow foundation, the missing building envelope layers: these are not small oversights. They suggest a disconnect from how buildings actually go together.</p>
+    <p>A wall section is a story of how gravity loads travel down through the structure, how water is managed across the envelope, and how thermal performance is maintained. Every layer has a purpose. When the footing is too shallow, loads do not reach stable soil. When sheathing is too thin, lateral forces have no bracing path. When the WRB is missing, the entire moisture management strategy falls apart.</p>
+    <p>Understanding these relationships, not just memorizing thicknesses, is what separates someone who can read a detail from someone who can design one. The errors in this drawing are testable precisely because they violate these fundamentals.</p>
+  </div>
 
   <div class="watch-for">
     <div class="watch-for-title">Things to Watch For</div>
@@ -1630,6 +1816,45 @@ footer {
       <li><span class="wtag wt-tip">Tip</span> <strong>Read assemblies outside-in.</strong> A correct wall: siding, rain gap, WRB, sheathing, insulation, vapor retarder, GWB. If any layer is missing, water management fails.</li>
       <li><span class="wtag wt-ctx">Context</span> <strong>This drawing is intentionally wrong.</strong> It tests whether you can spot errors in construction documents: a core skill for plan review, field observation, and construction administration.</li>
     </ul>
+  </div>
+
+  <div class="resources-box">
+    <h4>Learn More: Wall Sections & Construction Detailing</h4>
+    <div class="resource-item">
+      <span class="resource-type rt-book">Book</span>
+      <div class="resource-info">
+        <strong>Architectural Graphic Standards</strong> (Wiley, 12th Ed.)
+        <p>The industry bible for construction detailing. Chapter on wall sections covers every assembly type with dimensioned drawings and material callouts.</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <span class="resource-type rt-book">Book</span>
+      <div class="resource-info">
+        <strong>Building Construction Illustrated</strong> by Francis D.K. Ching
+        <p>The clearest visual guide to how buildings go together. Ching's hand-drawn wall sections are the gold standard for understanding layered assemblies.</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <span class="resource-type rt-video">Video</span>
+      <div class="resource-info">
+        <strong>How to Draw a Wall Section</strong> by 30X40 Design Workshop
+        <p>Step-by-step walkthrough of drawing a residential wall section from foundation to ridge. Covers material selection, insulation strategy, and common mistakes. <a href="https://www.youtube.com/watch?v=IJr8JOBmBGs" target="_blank">Watch on YouTube</a></p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <span class="resource-type rt-video">Video</span>
+      <div class="resource-info">
+        <strong>Building Science Fundamentals</strong> by Matt Risinger (Build Show Network)
+        <p>Practical, job-site perspective on wall assemblies, moisture management, and why each layer matters. <a href="https://www.youtube.com/@MattRisinger" target="_blank">Watch on YouTube</a></p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <span class="resource-type rt-ref">Ref</span>
+      <div class="resource-info">
+        <strong>Building Science Corporation: Wall Guides</strong>
+        <p>Research-backed wall assembly guides for every climate zone, including Zone 5 (Chicago). <a href="https://www.buildingscience.com/documents/guides-and-manuals" target="_blank">Browse Guides</a></p>
+      </div>
+    </div>
   </div>
 
   <div class="sources">
@@ -1943,11 +2168,53 @@ function showPmPanel(panelId, tabEl) {
 // Fade-in observer
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('visible');
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Animate counters in hero pills
+      entry.target.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseInt(el.getAttribute('data-count'));
+        const suffix = el.getAttribute('data-suffix') || '';
+        const prefix = el.getAttribute('data-prefix') || '';
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 30));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = prefix + current + suffix;
+        }, 30);
+      });
+    }
   });
 }, { threshold: 0.1 });
 
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Trigger hero counters on load
+document.querySelectorAll('.hero [data-count]').forEach(el => {
+  const target = parseInt(el.getAttribute('data-count'));
+  const suffix = el.getAttribute('data-suffix') || '';
+  let current = 0;
+  const step = Math.max(1, Math.floor(target / 30));
+  setTimeout(() => {
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = current + suffix;
+    }, 30);
+  }, 600);
+});
+
+// Parallax on hero background
+window.addEventListener('scroll', () => {
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const scrolled = window.pageYOffset;
+    const bg = hero.querySelector('.hero-bg');
+    if (bg && scrolled < window.innerHeight) {
+      bg.style.transform = 'translate(-50%, -50%) rotate(' + (scrolled * 0.02) + 'deg) scale(' + (1 + scrolled * 0.0003) + ')';
+    }
+  }
+});
 
 // Nav scroll tracking
 const sections = document.querySelectorAll('section[id]');
