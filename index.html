@@ -132,8 +132,33 @@ body {
   font-size: 1.15rem;
   color: var(--text-dim);
   max-width: 550px;
-  margin: 0 auto 3rem;
+  margin: 0 auto 1.5rem;
   line-height: 1.8;
+}
+
+.hero-handnote {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 100px;
+  padding: 0.55rem 1.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 auto 2.5rem;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.hero-handnote .hn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pink);
+  flex-shrink: 0;
 }
 
 .hero-pills {
@@ -1457,6 +1482,7 @@ footer {
     <div class="hero-label">Rivetna Architecture + Design / Code Homework</div>
     <h1>Chicago Building<br>Code <span class="color-cycle">Analysis</span></h1>
     <p class="hero-sub">A comprehensive review of zoning requirements, egress standards, occupant loads, and construction detailing for the City of Chicago.</p>
+    <div class="hero-handnote"><span class="hn-dot"></span> Worked through by hand first, then built into this site</div>
     <div class="hero-pills">
       <span class="pill pill-pink"><span data-count="5">0</span> Questions</span>
       <span class="pill pill-blue"><span data-count="12" data-suffix="+">0</span> Code Sections</span>
